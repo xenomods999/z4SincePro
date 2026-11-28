@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Z4SINCE - DASHBOARD</title>
+
+<!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+:root {
+  --bg-deep: #000000;
+  --card-bg: #0c0c0e;
+  --card-sub: #141417;
+  --border-card: #222227;
+  --divider-color: rgba(255, 255, 255, 0.06);
+
+  --txt-white: #ffffff;
+  --txt-muted: #71717a;
+  --txt-label: #a1a1aa;
+
+  --red-accent: #ff4d4f;
+  --color-green: #10b981;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--txt-white);
+  font-family: 'Prompt', 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 16px 95px;
+  overflow-x: hidden;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 4px 2px;
+}
+
+.brand-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--txt-white);
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.status-online-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.dot-green {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-green);
+  box-shadow: 0 0 8px var(--color-green);
+}
+
+.sub-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--txt-muted);
+}
+
+.view-panel { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.view-panel.hidden { display: none !important; }
+
+/* การ์ด Tactical สไตล์บากมุม */
+.tactical-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  clip-path: polygon(
+    10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px
+  );
+}
+
+/* Switch สีขาว-ดำ */
+.tactical-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  z-index: 5;
+}
+.tactical-switch input { opacity: 0; width: 0; height: 0; }
+.tactical-slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #27272a; border-radius: 4px; transition: .2s;
+}
+.tactical-slider:before {
+  position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px;
+  background-color: #3f3f46; border-radius: 2px; transition: .2s;
+}
+input:checked + .tactical-slider { background-color: #ffffff; }
+input:checked + .tactical-slider:before { transform: translateX(20px); background-color: #000000; }
+
+.badge-new {
+  font-size: 10px;
+  background: #27272a;
+  color: var(--txt-white);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+/* =========================================
+   หน้าหลัก MAIN
+   ========================================= */
+.main-big-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  position: relative;
+}
+
+.center-logo-box {
+  width: 132px;
+  height: 132px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.center-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.brand-main-label {
+  font-family: 'Inter', 'Prompt', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+.ghost-timer { font-size: 12.5px; color: var(--txt-muted); text-align: center; }
+
+.key-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-sub);
+  border: 1px solid var(--border-card);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-family: 'Inter', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.btn-copy {
+  background: transparent; border: none; color: var(--txt-white);
+  font-size: 12.5px; display: flex; align-items: center; gap: 6px; cursor: pointer;
+}
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.info-box {
+  background: var(--card-sub); border: 1px solid var(--border-card);
+  padding: 12px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.info-label { font-size: 11px; color: var(--txt-muted); }
+.info-val { font-size: 12.5px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* การ์ดเพิ่มการสมัครใช้งาน */
+.btn-add-sub {
+  background: #e4e4e7;
+  color: #000000;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.btn-add-sub:active {
+  transform: scale(0.99);
+}
+.add-sub-title { font-size: 15px; font-weight: 800; }
+.add-sub-desc { font-size: 12px; color: #52525b; font-weight: 600; }
+.add-icon {
+  width: 34px; height: 34px; background: #000000; color: #ffffff;
+  display: flex; align-items: center; justify-content: center; border-radius: 8px;
+}
+
+/* การ์ดเมื่อเชื่อมต่อแล้ว */
+.connected-live-card {
+  display: none;
+  background: var(--card-bg);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 12px;
+  padding: 16px;
+  flex-direction: column;
+  gap: 12px;
+}
+.connected-live-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+.conn-btns-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 8px;
+}
+.btn-conn-open {
+  height: 38px; background: #ffffff; color: #000000; border: none;
+  border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.btn-conn-dc {
+  height: 38px; background: var(--card-sub); border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+
+/* =========================================
+   หน้าฟีเจอร์
+   ========================================= */
+.feature-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.feature-title { font-size: 15px; font-weight: 700; color: #ffffff; display: flex; align-items: center; }
+.feature-title-num { color: var(--txt-muted); margin-right: 6px; font-weight: 500; font-size: 14px; }
+.feature-desc { font-size: 12px; color: var(--txt-muted); line-height: 1.4; margin-bottom: 14px; }
+
+/* 01 มาร์กเกอร์ */
+.marker-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  background: var(--card-sub); padding: 8px; border-radius: 6px;
+}
+.marker-btn {
+  height: 36px; background: #18181b; border: none; color: var(--txt-label);
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; border-radius: 4px; cursor: pointer; text-transform: uppercase;
+}
+.marker-btn.active { background: #ffffff; color: #000000; }
+
+/* 02 จุดเล็ง */
+.aimpoint-panel {
+  background: #09090b; border-radius: 8px; padding: 16px; margin-top: 10px; display: none; position: relative;
+}
+.aimpoint-panel.active { display: block; }
+
+.aim-level-info { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+.aim-level-title { font-size: 12px; font-weight: 600; color: var(--txt-muted); }
+.aim-level-val { display: flex; align-items: baseline; gap: 4px; }
+.aim-level-name { font-size: 14px; font-weight: 700; color: #ffffff; }
+.aim-level-pct { font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 900; color: var(--red-accent); line-height: 1; letter-spacing: -1px; }
+
+.aim-visual-area {
+  display: flex;
+  height: 180px;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+}
+.aim-dummy-img {
+  width: 80px; height: 100%; position: relative; pointer-events: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200"><path fill="%2327272a" d="M50,30 C35,30 35,60 50,70 C65,60 65,30 50,30 Z M40,75 L60,75 L65,100 L35,100 Z M20,110 C20,90 80,90 80,110 L80,200 L20,200 Z"/></svg>');
+  background-size: contain; background-repeat: no-repeat; background-position: center bottom;
+}
+.aim-dummy-head-zone {
+  position: absolute; top: 15px; left: 25px; width: 30px; height: 35px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 77, 79, 0.4) 2px, rgba(255, 77, 79, 0.4) 4px);
+  border: 1px solid var(--red-accent); border-radius: 4px;
+}
+.aim-target-line {
+  position: absolute; left: 25px; width: 100%; height: 1px; border-top: 1px dashed var(--red-accent);
+  top: 24%; z-index: 2; pointer-events: none; transition: top 0.08s ease;
+}
+.aim-crosshair {
+  position: absolute; left: 10px; top: -10px; width: 20px; height: 20px; border: 1px solid var(--red-accent);
+  display: flex; justify-content: center; align-items: center;
+}
+.aim-crosshair::before { content: ""; width: 4px; height: 4px; background: var(--red-accent); }
+
+.vertical-slider-container {
+  position: relative;
+  width: 50px;
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  touch-action: none;
+}
+.vertical-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 8px;
+  background: #27272a;
+  border-radius: 4px;
+  outline: none;
+  transform: rotate(-90deg);
+  cursor: pointer;
+  z-index: 30;
+  touch-action: none;
+}
+.vertical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.aim-scale-labels {
+  display: flex; flex-direction: column; justify-content: space-between;
+  height: 150px; flex: 1; padding-left: 10px; z-index: 10;
+}
+.scale-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--txt-muted); cursor: pointer; padding: 2px 0;
+}
+.scale-row:hover { color: #ffffff; }
+.scale-row.active { color: #ffffff; font-weight: 700; }
+.scale-row span:last-child { font-family: 'Inter', monospace; }
+
+.aim-warning { margin-top: 16px; font-size: 11px; color: var(--red-accent); display: flex; align-items: center; gap: 6px; }
+
+/* หน่วงเป้า */
+.sub-lock-panel {
+  background: var(--card-sub); padding: 12px; border-radius: 6px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px;
+}
+.sub-lock-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--txt-muted); }
+.sub-lock-row.active { color: #ffffff; }
+
+/* =========================================
+   หน้าจัดการ MANAGE
+   ========================================= */
+.manage-box {
+  background: var(--card-bg); border: 1px solid var(--border-card);
+  border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.manage-action-row {
+  cursor: pointer;
+}
+.manage-action-row:active {
+  background: var(--card-sub);
+}
+.btn-logout {
+  width: 100%; height: 46px; background: transparent; border: 1px solid #3f3f46; color: #f87171;
+  border-radius: 8px; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-top: 10px;
+}
+
+/* Modal เลือกมือถือ ANDROID หรือ iOS */
+.device-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+.device-modal-backdrop.active {
+  display: flex;
+}
+.device-modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: #0c0c0e;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.device-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.device-modal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.device-modal-close {
+  background: #141417;
+  border: 1px solid #27272a;
+  color: #a1a1aa;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.device-modal-desc {
+  font-size: 12.5px;
+  color: #a1a1aa;
+}
+.device-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.device-choice-btn {
+  background: #141417;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 16px 12px;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.device-choice-btn i {
+  font-size: 24px;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 65px;
+  background: #09090b; border-top: 1px solid #27272a; display: flex; justify-content: space-around; align-items: center; z-index: 100;
+}
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 10px; color: #52525b; font-weight: 600; background: none; border: none; cursor: pointer;
+}
+.nav-btn i { font-size: 18px; }
+.nav-btn.active { color: #ffffff; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ==================== หน้าหลัก TAB 1 ==================== -->
+  <div class="view-panel" id="viewHome">
+    <div class="top-header">
+      <div class="brand-header-left">
+        <img src="https://i.postimg.cc/HLVdSP6C/Picsart-26-11-27-17-35-53-534.png" alt="Z4SINCE Logo" class="header-brand-logo">
+        <h1 class="header-title lang-home-title">หน้าหลัก</h1>
+      </div>
+      <div class="header-actions">
+        <div class="status-online-pill">
+          <span class="dot-green"></span> ONLINE
+        </div>
+      </div>
+    </div>
+
+    <!-- โลโก้ตรงกลาง -->
+    <div class="main-big-card">
+      <div class="center-logo-box">
+        <img src="https://i.postimg.cc/HLVdSP6C/Picsart-26-11-27-17-35-53-534.png" alt="Z4SINCE Logo">
+      </div>
+      <div class="brand-main-label">Z4SINCE</div>
+      <div class="ghost-timer" id="homeSubtitleDesc">เวลาจะเริ่มนับเมื่อคุณเชื่อมต่อ</div>
+    </div>
+
+    <!-- กล่องแสดงคีย์ -->
+    <div class="key-box">
+      <div>
+        <span style="font-size: 11px; color: var(--txt-muted); display: block;" class="lang-key-label">คีย์</span>
+        <span id="displayKeyText">Z4SINCE-VIP-MEMBER</span>
+      </div>
+      <button class="btn-copy" onclick="copyUserKey()">
+        <i class="far fa-copy"></i> <span class="lang-copy">คัดลอก</span>
+      </button>
+    </div>
+
+    <!-- แผงข้อมูล 3 ช่อง -->
+    <div class="info-grid">
+      <div class="info-box">
+        <span class="info-label lang-active-label">เปิดใช้งาน</span>
+        <span class="info-val" id="activeStatusDisplay">-</span>
+      </div>
+      <div class="info-box">
+        <span class="info-label lang-expire-label">หมดอายุ</span>
+        <span class="info-val" id="keyTimerDisplay">กำลังตรวจ</span>
+      </div>
+      <div class="info-box">
+        <span class="info-label lang-device-label">อุปกรณ์</span>
+        <span class="info-val" id="deviceStatusDisplay">ยังไม่ล็อก</span>
+      </div>
+    </div>
+
+    <!-- ปุ่มเพิ่มการสมัครใช้งานไปยัง sing-box -->
+    <div class="btn-add-sub" id="cardAddSub" onclick="importToSingBox()">
+      <div>
+        <div class="add-sub-title lang-add-sub-title">เพิ่มการสมัครใช้งาน</div>
+        <div class="add-sub-desc lang-add-sub-desc">กดรูปบวกเพื่อทำการต่อไป</div>
+      </div>
+      <div class="add-icon"><i class="fas fa-plus"></i></div>
+    </div>
+
+    <!-- การ์ดเมื่อเชื่อมต่อแล้ว -->
+    <div class="connected-live-card" id="cardConnectedLive">
+      <div class="connected-live-header">
+        <span><i class="fas fa-check-circle"></i> เชื่อมต่อ sing-box สำเร็จ</span>
+        <span style="font-family: 'Inter', monospace; color: var(--txt-white);" id="pingText">4ms</span>
+      </div>
+      <div style="font-size: 12px; color: var(--txt-muted);" id="connectedProfileLabel">Profile: Z4SINCE.bpf</div>
+      <div class="conn-btns-row">
+        <button class="btn-conn-open" onclick="openSingBoxAppDirectly()">เปิดแอป sing-box</button>
+        <button class="btn-conn-dc" onclick="disconnectVPN()">ตัดการเชื่อมต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== หน้าฟีเจอร์ TAB 2 ==================== -->
+  <div class="view-panel hidden" id="viewFeatures">
+
+    <div class="top-header">
+      <div class="brand-header-left">
+        <img src="https://i.postimg.cc/HLVdSP6C/Picsart-26-11-27-17-35-53-534.png" alt="Z4SINCE Logo" class="header-brand-logo">
+        <h1 class="header-title lang-nav-feat">ฟีเจอร์</h1>
+      </div>
+      <div class="header-actions">
+        <div class="lang-badge" id="btnLangToggle" onclick="toggleLanguage()">
+          <i class="fas fa-globe"></i> <span id="langText">ไทย</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-status-bar">
+      <span class="lang-change-eff">การเปลี่ยนแปลงจะมีผลในแมตช์ถัดไป</span>
+      <span style="font-weight: 700; color: #ffffff;" id="activeCountText">0/4</span>
+    </div>
+
+    <!-- 01 มาร์กเกอร์ -->
+    <div class="tactical-card">
+      <div class="feature-header">
+        <div>
+          <div class="feature-title"><span class="feature-title-num">01</span> <span class="lang-marker-title">มาร์กเกอร์</span></div>
+          <div class="feature-desc lang-marker-desc">ทำเครื่องหมายศัตรูทุกคนบนหน้าจอ</div>
+        </div>
+        <label class="tactical-switch">
+          <input type="checkbox" id="sw_marker" onchange="saveFeatureState('marker', this.checked)">
+          <span class="tactical-slider"></span>
+        </label>
+      </div>
+
+      <div style="font-size: 11px; color: var(--txt-muted); margin-bottom: 8px;" class="lang-marker-style">รูปแบบเครื่องหมาย</div>
+      <div class="marker-grid">
+        <button class="marker-btn active" onclick="selectMarker(this, 'SUNNY')">SUNNY</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'DREAM')">DREAM</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'ICE WALL')">ICE WALL</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'MOCO')">MOCO</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'CLU')">CLU</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'SHIROU')">SHIROU</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'IRIS')">IRIS</button>
+        <button class="marker-btn" onclick="selectMarker(this, 'DREKI')">DREKI</button>
+      </div>
+    </div>
+
+    <!-- 02 จุดเล็ง -->
+    <div class="tactical-card">
+      <div class="feature-header" style="margin-bottom: 0;">
+        <div>
+          <div class="feature-title">
+            <span class="feature-title-num">02</span> <span class="lang-aim-title">จุดเล็ง</span> <span class="badge-new lang-new">ใหม่</span>
+          </div>
+          <div class="feature-desc lang-aim-desc" style="margin-bottom: 0;">ย้ายจุดเล็งจากหน้าอกขึ้นไปทางหัว เลื่อนเพื่อเลือกระดับ</div>
+        </div>
+        <label class="tactical-switch">
+          <input type="checkbox" id="sw_aimpoint" onchange="toggleAimpointPanel(this.checked)">
+          <span class="tactical-slider"></span>
+        </label>
+      </div>
+
+      <div class="aimpoint-panel" id="aimpointPanel">
+        <div class="aim-level-info">
+          <div class="aim-level-title lang-aim-height">ความสูงจุดเล็ง</div>
+          <div class="aim-level-val">
+            <span class="aim-level-name" id="aimLevelName">คอ</span>
+            <span class="aim-level-pct" id="aimLevelPct">76%</span>
+          </div>
+        </div>
+
+        <div class="aim-visual-area">
+          <div class="aim-dummy-img">
+            <div class="aim-dummy-head-zone"></div>
+            <div class="aim-target-line" id="aimTargetLine">
+              <div class="aim-crosshair"></div>
+            </div>
+          </div>
+
+          <div class="vertical-slider-container" id="sliderTouchZone">
+            <input type="range" min="0" max="100" value="76" class="vertical-slider" id="aimSlider" oninput="updateAimpoint(this.value)">
+          </div>
+
+          <div class="aim-scale-labels">
+            <div class="scale-row" id="scale100" onclick="setAimScale(100)"><span>หัว</span><span>100%</span></div>
+            <div class="scale-row active" id="scale68" onclick="setAimScale(68)"><span>คอ</span><span>68%</span></div>
+            <div class="scale-row" id="scale50" onclick="setAimScale(50)"><span>ไหล่</span><span>50%</span></div>
+            <div class="scale-row" id="scale30" onclick="setAimScale(30)"><span>อกบน</span><span>30%</span></div>
+            <div class="scale-row" id="scale0" onclick="setAimScale(0)"><span>หน้าอก</span><span>0%</span></div>
+          </div>
+        </div>
+        <div class="aim-warning"><i class="fas fa-exclamation"></i> <span class="lang-aim-warn">อาจขึ้นดาเมจที่ไม่นับ เมื่อยิงเป้าที่ยืนนิ่ง</span></div>
+      </div>
+    </div>
+
+    <!-- 03 เล็งอัตโนมัติ (ใหม่ อยู่ล่าง จุดเล็ง) -->
+    <div class="tactical-card">
+      <div class="feature-header" style="margin-bottom: 0;">
+        <div>
+          <div class="feature-title">
+            <span class="feature-title-num">03</span> <span class="lang-autoaim-title">เล็งอัตโนมัติ</span> <span class="badge-new lang-new-2">ใหม่</span>
+          </div>
+          <div class="feature-desc lang-autoaim-desc" style="margin-bottom: 0;">เล็งอัตโนมัติคลัชเข้าหัวทันทีเมื่อยิงตัว</div>
+        </div>
+        <label class="tactical-switch">
+          <input type="checkbox" id="sw_autoaim" onchange="saveFeatureState('autoaim', this.checked)">
+          <span class="tactical-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 04 หน่วงเป้า -->
+    <div class="tactical-card">
+      <div class="feature-header" style="margin-bottom: 0;">
+        <div>
+          <div class="feature-title"><span class="feature-title-num">04</span> <span class="lang-lag-title">หน่วงเป้า</span></div>
+          <div class="feature-desc lang-lag-desc" style="margin-bottom: 0;">ตรึงศัตรูไว้ชั่วครู่ขณะยิงหรือส่องกล้อง ทำให้ยิงโดนง่ายขึ้น</div>
+        </div>
+        <label class="tactical-switch">
+          <input type="checkbox" id="sw_aimlag" onchange="toggleLagPanel(this.checked)">
+          <span class="tactical-slider"></span>
+        </label>
+      </div>
+
+      <div class="sub-lock-panel">
+        <div style="font-size: 11px; display: flex; align-items: center; gap: 6px;" class="lang-open-first">
+          <i class="fas fa-lock" id="lagLockIcon"></i> <span id="lagLockText">เปิดก่อนจึงจะปรับได้</span>
+        </div>
+        <div class="sub-lock-row" id="lagFireRow">
+          <span class="lang-lag-fire">ขณะยิง</span>
+          <label class="tactical-switch">
+            <input type="checkbox" id="sw_lag_fire" disabled onchange="saveFeatureState('lag_fire', this.checked)">
+            <span class="tactical-slider"></span>
+          </label>
+        </div>
+        <div class="sub-lock-row" id="lagScopeRow">
+          <span class="lang-lag-scope">ขณะส่องกล้อง</span>
+          <label class="tactical-switch">
+            <input type="checkbox" id="sw_lag_scope" disabled onchange="saveFeatureState('lag_scope', this.checked)">
+            <span class="tactical-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== หน้าจัดการ TAB 3 ==================== -->
+  <div class="view-panel hidden" id="viewManage">
+    <div class="top-header">
+      <div class="brand-header-left">
+        <img src="https://i.postimg.cc/HLVdSP6C/Picsart-26-11-27-17-35-53-534.png" alt="Z4SINCE Logo" class="header-brand-logo">
+        <h1 class="header-title lang-manage-title">จัดการ</h1>
+      </div>
+    </div>
+
+    <!-- การ์ดอุปกรณ์นี้ -->
+    <div class="manage-box">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--txt-muted);">
+        <span class="lang-device-this">อุปกรณ์นี้</span>
+        <span id="manageDeviceLockBadge">ยังไม่ล็อก</span>
+      </div>
+      <div style="font-size: 20px; font-weight: 800; color: #ffffff;" id="manageDeviceName">กำลังตรวจหา</div>
+      <div style="font-size: 12px; color: var(--txt-muted);" id="manageDeviceDesc">โทรศัพท์เครื่องแรกที่เชื่อมต่อจะถูกล็อกกับคีย์นี้</div>
+    </div>
+
+    <!-- ปุ่มติดตั้ง SING-BOX -->
+    <div class="manage-box manage-action-row" onclick="openSingBoxInstallModal()" style="flex-direction: row; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="width: 36px; height: 36px; background: #18181b; border: 1px solid #27272a; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #ffffff; font-size: 15px;">
+          <i class="fas fa-download"></i>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 700; color: #ffffff;" class="lang-install-singbox">ติดตั้ง SING-BOX</div>
+          <div style="font-size: 11.5px; color: var(--txt-muted);" class="lang-install-singbox-desc">เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด</div>
+        </div>
+      </div>
+      <i class="fas fa-chevron-right" style="font-size: 12px; color: var(--txt-muted);"></i>
+    </div>
+
+    <!-- ข้อความแจ้งเตือน 1 คีย์ 1 เครื่อง -->
+    <div class="manage-box" style="border-color: rgba(255,77,79,0.4); background: rgba(255,77,79,0.05);">
+      <div style="font-size: 13.5px; font-weight: 700; color: var(--red-accent); text-align: center;" class="lang-warn-1device">
+        <i class="fas fa-exclamation-triangle"></i> 1 คีย์ต่อ 1 เครื่องเท่านั้น ห้ามเปลี่ยน
+      </div>
+    </div>
+
+    <!-- ชุมชน -->
+    <div style="font-size: 13px; color: var(--txt-muted); margin-top: 4px;" class="lang-community">ชุมชน</div>
+
+    <a href="https://t.me/XenoChanel" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+      <div class="manage-box" style="flex-direction: row; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 36px; height: 36px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #38bdf8; font-size: 16px;">
+            <i class="fab fa-telegram-plane"></i>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 700; color: #ffffff;">TELEGRAM</div>
+            <div style="font-size: 11.5px; color: var(--txt-muted);">t.me/XenoChanel</div>
+          </div>
+        </div>
+        <i class="fas fa-external-link-alt" style="font-size: 12px; color: var(--txt-muted);"></i>
+      </div>
+    </a>
+
+    <a href="https://discord.gg/jT4QhEeXx" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+      <div class="manage-box" style="flex-direction: row; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 36px; height: 36px; background: #27272a; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-weight: 900; color: #ffffff;">D</div>
+          <div style="font-size: 14px; font-weight: 700; color: #ffffff;">DISCORD</div>
+        </div>
+        <i class="fas fa-external-link-alt" style="font-size: 12px; color: var(--txt-muted);"></i>
+      </div>
+    </a>
+
+    <!-- ปุ่มออกจากระบบ -->
+    <button class="btn-logout" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> <span class="lang-logout">ออกจากระบบ</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- Modal เลือกมือถือ ANDROID หรือ iOS -->
+<div class="device-modal-backdrop" id="singboxDeviceModal" onclick="closeSingBoxInstallModal(event)">
+  <div class="device-modal-card" onclick="event.stopPropagation()">
+    <div class="device-modal-header">
+      <div class="device-modal-title">ใช้มือถืออะไร</div>
+      <button class="device-modal-close" onclick="closeSingBoxInstallModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="device-modal-desc">เลือกระบบปฏิบัติการของเครื่องคุณเพื่อติดตั้งแอป SING-BOX</div>
+    <div class="device-choice-grid">
+      <a href="https://play.google.com/store/apps/details?id=io.nekohasekai.sfa" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
+        <i class="fab fa-android" style="color: #10b981;"></i>
+        <span>ANDROID</span>
+      </a>
+      <a href="https://apps.apple.com/th/app/sing-box-mt/id6785326793?l=th" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
+        <i class="fab fa-apple" style="color: #ffffff;"></i>
+        <span>iOS</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- แถบนำทางด้านล่าง -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="btnNavHome" onclick="switchTab('home')">
+    <i class="fas fa-home"></i> <span class="lang-nav-home">หน้าหลัก</span>
+  </button>
+  <button class="nav-btn" id="btnNavFeatures" onclick="switchTab('features')">
+    <i class="fas fa-list"></i> <span class="lang-nav-feat">ฟีเจอร์</span>
+  </button>
+  <button class="nav-btn" id="btnNavManage" onclick="switchTab('manage')">
+    <i class="fas fa-bars"></i> <span class="lang-nav-manage">จัดการ</span>
+  </button>
+</div>
+
+<script>
+document.body.classList.add('theme-oled');
+
+// ==================== 1. ระบบตรวจจับอุปกรณ์จริง ====================
+function getDeviceInfo() {
+  const ua = navigator.userAgent;
+  let os = 'Android';
+  let model = 'โทรศัพท์ Android';
+
+  if (/iPhone/i.test(ua)) {
+    os = 'iOS';
+    model = 'Apple iPhone';
+  } else if (/iPad/i.test(ua)) {
+    os = 'iPadOS';
+    model = 'Apple iPad';
+  } else if (/Android/i.test(ua)) {
+    os = 'Android';
+    const match = ua.match(/Android.*?; ([a-zA-Z0-9\s_-]+?)(?:\sBuild|\)|;)/);
+    if (match && match[1] && !match[1].includes('Android')) {
+      model = match[1].trim();
+    } else {
+      model = 'โทรศัพท์ Android';
+    }
+  } else if (/Windows/i.test(ua)) {
+    os = 'Windows';
+    model = 'คอมพิวเตอร์ Windows';
+  } else if (/Macintosh|Mac OS/i.test(ua)) {
+    os = 'macOS';
+    model = 'Apple Mac';
+  }
+  return { os, model };
+}
+
+// ==================== 2. ระบบเชื่อมต่อ sing-box และอัปเดตหน้าหลัก/จัดการ ====================
+function updateConnectionUI(isConnected) {
+  const devInfo = getDeviceInfo();
+  const cardAdd = document.getElementById('cardAddSub');
+  const cardLive = document.getElementById('cardConnectedLive');
+  const activeBox = document.getElementById('activeStatusDisplay');
+  const deviceBox = document.getElementById('deviceStatusDisplay');
+  const homeSub = document.getElementById('homeSubtitleDesc');
+  const manageBadge = document.getElementById('manageDeviceLockBadge');
+  const manageName = document.getElementById('manageDeviceName');
+  const manageDesc = document.getElementById('manageDeviceDesc');
+
+  manageName.innerText = devInfo.model;
+
+  if (isConnected) {
+    cardAdd.style.display = 'none';
+    cardLive.style.display = 'flex';
+    activeBox.innerText = 'ใช้งานอยู่';
+    deviceBox.innerText = devInfo.model;
+    homeSub.innerText = 'กำลังทำงานผ่าน sing-box .bpf';
+
+    manageBadge.innerText = 'ล็อกกับเครื่องนี้แล้ว';
+    manageBadge.style.color = 'var(--color-green)';
+    manageDesc.innerText = 'เครื่องนี้เชื่อมต่อและล็อกกับคีย์เรียบร้อยแล้ว';
+  } else {
+    cardAdd.style.display = 'flex';
+    cardLive.style.display = 'none';
+    activeBox.innerText = '-';
+    deviceBox.innerText = 'ยังไม่ล็อก';
+    homeSub.innerText = 'เวลาจะเริ่มนับเมื่อคุณเชื่อมต่อ';
+
+    manageBadge.innerText = 'ยังไม่ล็อก';
+    manageBadge.style.color = 'var(--txt-muted)';
+    manageDesc.innerText = 'โทรศัพท์เครื่องแรกที่เชื่อมต่อจะถูกล็อกกับคีย์นี้';
+  }
+}
+
+function importToSingBox() {
+  const userKey = localStorage.getItem('sd_saved_user_key') || '';
+  if (!userKey) {
+    alert(currentLang === 'TH' ? 'กรุณาเข้าสู่ระบบใหม่' : 'Please login again');
+    window.location.href = 'index.html';
+    return;
+  }
+
+  localStorage.setItem('sunny_vpn_connected', 'true');
+  updateConnectionUI(true);
+
+  const cleanKey = userKey.replace(/\.bpf$/i, '').trim();
+  const profileName = cleanKey + '.bpf';
+  const url = window.location.origin + '/api/singbox.bpf?key=' + encodeURIComponent(userKey);
+  const scheme = 'sing-box://import-remote-profile?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(profileName);
+
+  if (/Android/i.test(navigator.userAgent)) {
+    window.location.href = scheme;
+    setTimeout(() => {
+      window.location.href = 'intent://import-remote-profile?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(profileName) + '#Intent;scheme=sing-box;package=io.nekohasekai.sfa;end';
+    }, 400);
+  } else {
+    window.location.href = scheme;
+  }
+}
+
+function openSingBoxAppDirectly() {
+  if (navigator.vibrate) navigator.vibrate(20);
+  window.location.href = 'sing-box://';
+}
+
+function disconnectVPN() {
+  if (confirm(currentLang === 'TH' ? 'คุณต้องการตัดการเชื่อมต่อหรือไม่' : 'Disconnect VPN?')) {
+    localStorage.removeItem('sunny_vpn_connected');
+    updateConnectionUI(false);
+  }
+}
+
+function openSingBoxInstallModal() {
+  if (navigator.vibrate) navigator.vibrate(20);
+  document.getElementById('singboxDeviceModal').classList.add('active');
+}
+
+function closeSingBoxInstallModal(event) {
+  if (event && event.target !== event.currentTarget) return;
+  document.getElementById('singboxDeviceModal').classList.remove('active');
+}
+
+// ==================== 3. ระบบจำสถานะฟังก์ชัน ====================
+function saveFeatureState(name, state) {
+  if (navigator.vibrate) navigator.vibrate(20);
+  localStorage.setItem('z4since_feat_' + name, state ? 'true' : 'false');
+  updateActiveCount();
+}
+
+function loadAllSavedFeatures() {
+  const savedMarker = localStorage.getItem('z4since_feat_marker');
+  if (savedMarker !== null) {
+    document.getElementById('sw_marker').checked = (savedMarker === 'true');
+  } else {
+    document.getElementById('sw_marker').checked = true;
+  }
+
+  const savedMarkerName = localStorage.getItem('z4since_feat_marker_name') || 'SUNNY';
+  document.querySelectorAll('.marker-btn').forEach(b => {
+    if (b.innerText.trim() === savedMarkerName) b.classList.add('active');
+    else b.classList.remove('active');
+  });
+
+  const savedAim = localStorage.getItem('z4since_feat_aimpoint');
+  const isAimOn = (savedAim === 'true');
+  document.getElementById('sw_aimpoint').checked = isAimOn;
+  toggleAimpointPanel(isAimOn, false);
+
+  const savedAimVal = localStorage.getItem('z4since_feat_aimpoint_val') || 76;
+  document.getElementById('aimSlider').value = savedAimVal;
+  updateAimpoint(savedAimVal, false);
+
+  const savedAutoAim = localStorage.getItem('z4since_feat_autoaim');
+  if (savedAutoAim !== null) {
+    document.getElementById('sw_autoaim').checked = (savedAutoAim === 'true');
+  }
+
+  const savedLag = localStorage.getItem('z4since_feat_aimlag');
+  const isLagOn = (savedLag === 'true');
+  document.getElementById('sw_aimlag').checked = isLagOn;
+  toggleLagPanel(isLagOn, false);
+
+  const savedFire = localStorage.getItem('z4since_feat_lag_fire');
+  if (savedFire !== null) document.getElementById('sw_lag_fire').checked = (savedFire === 'true');
+  const savedScope = localStorage.getItem('z4since_feat_lag_scope');
+  if (savedScope !== null) document.getElementById('sw_lag_scope').checked = (savedScope === 'true');
+
+  updateActiveCount();
+}
+
+function updateActiveCount() {
+  const switches = ['sw_marker', 'sw_aimpoint', 'sw_autoaim', 'sw_aimlag'];
+  let count = 0;
+  switches.forEach(id => {
+    if (document.getElementById(id).checked) count++;
+  });
+  document.getElementById('activeCountText').innerText = count + '/4';
+}
+
+function selectMarker(btn, name) {
+  if (navigator.vibrate) navigator.vibrate(20);
+  document.querySelectorAll('.marker-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  localStorage.setItem('z4since_feat_marker_name', name);
+}
+
+// ==================== 4. ฟังก์ชันจุดเล็ง ====================
+function toggleAimpointPanel(state, save = true) {
+  if (save && navigator.vibrate) navigator.vibrate(20);
+  const panel = document.getElementById('aimpointPanel');
+  if (state) panel.classList.add('active');
+  else panel.classList.remove('active');
+  if (save) saveFeatureState('aimpoint', state);
+}
+
+function updateAimpoint(val, save = true) {
+  document.getElementById('aimLevelPct').innerText = val + '%';
+
+  const topPos = 100 - val;
+  document.getElementById('aimTargetLine').style.top = topPos + '%';
+
+  const scales = [100, 68, 50, 30, 0];
+  scales.forEach(s => document.getElementById('scale' + s).classList.remove('active'));
+
+  let name = currentLang === 'TH' ? 'หน้าอก' : 'Chest';
+  if (val >= 85) { name = currentLang === 'TH' ? 'หัว' : 'Head'; document.getElementById('scale100').classList.add('active'); }
+  else if (val >= 59) { name = currentLang === 'TH' ? 'คอ' : 'Neck'; document.getElementById('scale68').classList.add('active'); }
+  else if (val >= 40) { name = currentLang === 'TH' ? 'ไหล่' : 'Shoulder'; document.getElementById('scale50').classList.add('active'); }
+  else if (val >= 15) { name = currentLang === 'TH' ? 'อกบน' : 'Upper Chest'; document.getElementById('scale30').classList.add('active'); }
+  else { document.getElementById('scale0').classList.add('active'); }
+
+  document.getElementById('aimLevelName').innerText = name;
+  if (save) localStorage.setItem('z4since_feat_aimpoint_val', val);
+}
+
+function setAimScale(val) {
+  if (navigator.vibrate) navigator.vibrate(15);
+  document.getElementById('aimSlider').value = val;
+  updateAimpoint(val, true);
+}
+
+// หน่วงเป้า
+function toggleLagPanel(state, save = true) {
+  if (save && navigator.vibrate) navigator.vibrate(20);
+  document.getElementById('sw_lag_fire').disabled = !state;
+  document.getElementById('sw_lag_scope').disabled = !state;
+
+  if (state) {
+    document.getElementById('lagLockIcon').className = 'fas fa-lock-open';
+    document.getElementById('lagLockText').innerText = currentLang === 'TH' ? 'ปรับการตั้งค่าได้' : 'Unlocked';
+    document.getElementById('lagFireRow').classList.add('active');
+    document.getElementById('lagScopeRow').classList.add('active');
+  } else {
+    document.getElementById('lagLockIcon').className = 'fas fa-lock';
+    document.getElementById('lagLockText').innerText = currentLang === 'TH' ? 'เปิดก่อนจึงจะปรับได้' : 'Enable first to adjust';
+    document.getElementById('lagFireRow').classList.remove('active');
+    document.getElementById('lagScopeRow').classList.remove('active');
+  }
+  if (save) saveFeatureState('aimlag', state);
+}
+
+// ==================== 5. ภาษาและสลับแท็บ ====================
+let currentLang = 'TH';
+const langData = {
+  TH: {
+    langText: "ไทย", homeTitle: "หน้าหลัก", keyLabel: "คีย์", copy: "คัดลอก",
+    activeLabel: "เปิดใช้งาน", expireLabel: "หมดอายุ", deviceLabel: "อุปกรณ์", addSubTitle: "เพิ่มการสมัครใช้งาน", addSubDesc: "กดรูปบวกเพื่อทำการต่อไป",
+    markerTitle: "มาร์กเกอร์", markerDesc: "ทำเครื่องหมายศัตรูทุกคนบนหน้าจอ", markerStyle: "รูปแบบเครื่องหมาย",
+    aimTitle: "จุดเล็ง", aimNew: "ใหม่", aimDesc: "ย้ายจุดเล็งจากหน้าอกขึ้นไปทางหัว เลื่อนเพื่อเลือกระดับ", aimHeight: "ความสูงจุดเล็ง", aimWarn: "อาจขึ้นดาเมจที่ไม่นับ เมื่อยิงเป้าที่ยืนนิ่ง",
+    autoAimTitle: "เล็งอัตโนมัติ", autoAimNew: "ใหม่", autoAimDesc: "เล็งอัตโนมัติคลัชเข้าหัวทันทีเมื่อยิงตัว",
+    lagTitle: "หน่วงเป้า", lagDesc: "ตรึงศัตรูไว้ชั่วครู่ขณะยิงหรือส่องกล้อง ทำให้ยิงโดนง่ายขึ้น", lagFire: "ขณะยิง", lagScope: "ขณะส่องกล้อง",
+    manageTitle: "จัดการ", deviceThis: "อุปกรณ์นี้", installSingbox: "ติดตั้ง SING-BOX", installSingboxDesc: "เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด", warn1Device: "1 คีย์ต่อ 1 เครื่องเท่านั้น ห้ามเปลี่ยน",
+    community: "ชุมชน", logout: "ออกจากระบบ", navHome: "หน้าหลัก", navFeat: "ฟีเจอร์", navManage: "จัดการ", changeEff: "การเปลี่ยนแปลงจะมีผลในแมตช์ถัดไป"
+  },
+  EN: {
+    langText: "ENG", homeTitle: "Home", keyLabel: "KEY", copy: "COPY",
+    activeLabel: "Activated", expireLabel: "Expired", deviceLabel: "Device", addSubTitle: "Add Subscription", addSubDesc: "Press plus icon to continue",
+    markerTitle: "Marker", markerDesc: "Mark all enemies on screen", markerStyle: "Marker Style",
+    aimTitle: "Aim Point", aimNew: "NEW", aimDesc: "Move aim point from chest to head. Slide to adjust.", aimHeight: "Aim Height", aimWarn: "May show uncounted damage on static targets.",
+    autoAimTitle: "Auto Aim", autoAimNew: "NEW", autoAimDesc: "Auto aim locks onto head instantly when hitting body.",
+    lagTitle: "Aim Lag", lagDesc: "Freeze enemies briefly when firing or scoping.", lagFire: "On Fire", lagScope: "On Scope",
+    manageTitle: "Manage", deviceThis: "This Device", installSingbox: "INSTALL SING-BOX", installSingboxDesc: "Choose ANDROID or iOS to download", warn1Device: "1 Key per 1 Device ONLY. Do not switch.",
+    community: "Community", logout: "Logout", navHome: "Home", navFeat: "Features", navManage: "Manage", changeEff: "Changes will take effect in the next match"
+  }
+};
+
+function toggleLanguage() {
+  currentLang = currentLang === 'TH' ? 'EN' : 'TH';
+  document.getElementById('langText').innerText = langData[currentLang].langText;
+
+  document.querySelector('.lang-home-title').innerText = langData[currentLang].homeTitle;
+  document.querySelector('.lang-key-label').innerText = langData[currentLang].keyLabel;
+  document.querySelector('.lang-copy').innerText = langData[currentLang].copy;
+  document.querySelector('.lang-active-label').innerText = langData[currentLang].activeLabel;
+  document.querySelector('.lang-expire-label').innerText = langData[currentLang].expireLabel;
+  document.querySelector('.lang-device-label').innerText = langData[currentLang].deviceLabel;
+  document.querySelector('.lang-add-sub-title').innerText = langData[currentLang].addSubTitle;
+  document.querySelector('.lang-add-sub-desc').innerText = langData[currentLang].addSubDesc;
+
+  document.querySelector('.lang-marker-title').innerText = langData[currentLang].markerTitle;
+  document.querySelector('.lang-marker-desc').innerText = langData[currentLang].markerDesc;
+  document.querySelector('.lang-marker-style').innerText = langData[currentLang].markerStyle;
+
+  document.querySelector('.lang-aim-title').innerText = langData[currentLang].aimTitle;
+  document.querySelector('.lang-new').innerText = langData[currentLang].aimNew;
+  document.querySelector('.lang-aim-desc').innerText = langData[currentLang].aimDesc;
+  document.querySelector('.lang-aim-height').innerText = langData[currentLang].aimHeight;
+  document.querySelector('.lang-aim-warn').innerText = langData[currentLang].aimWarn;
+
+  document.querySelector('.lang-autoaim-title').innerText = langData[currentLang].autoAimTitle;
+  document.querySelector('.lang-new-2').innerText = langData[currentLang].autoAimNew;
+  document.querySelector('.lang-autoaim-desc').innerText = langData[currentLang].autoAimDesc;
+
+  document.querySelector('.lang-lag-title').innerText = langData[currentLang].lagTitle;
+  document.querySelector('.lang-lag-desc').innerText = langData[currentLang].lagDesc;
+  document.querySelector('.lang-lag-fire').innerText = langData[currentLang].lagFire;
+  document.querySelector('.lang-lag-scope').innerText = langData[currentLang].lagScope;
+
+  document.querySelector('.lang-manage-title').innerText = langData[currentLang].manageTitle;
+  document.querySelector('.lang-device-this').innerText = langData[currentLang].deviceThis;
+  document.querySelector('.lang-install-singbox').innerText = langData[currentLang].installSingbox;
+  document.querySelector('.lang-install-singbox-desc').innerText = langData[currentLang].installSingboxDesc;
+  document.querySelector('.lang-warn-1device').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${langData[currentLang].warn1Device}`;
+  document.querySelector('.lang-community').innerText = langData[currentLang].community;
+  document.querySelector('.lang-logout').innerText = langData[currentLang].logout;
+
+  document.querySelector('.lang-nav-home').innerText = langData[currentLang].navHome;
+  document.querySelector('.lang-nav-feat').innerText = langData[currentLang].navFeat;
+  document.querySelector('.lang-nav-manage').innerText = langData[currentLang].navManage;
+  document.querySelector('.lang-change-eff').innerText = langData[currentLang].changeEff;
+
+  updateAimpoint(document.getElementById('aimSlider').value, false);
+}
+
+function switchTab(tab) {
+  if (navigator.vibrate) navigator.vibrate(20);
+  document.getElementById('viewHome').classList.add('hidden');
+  document.getElementById('viewFeatures').classList.add('hidden');
+  document.getElementById('viewManage').classList.add('hidden');
+
+  document.getElementById('btnNavHome').classList.remove('active');
+  document.getElementById('btnNavFeatures').classList.remove('active');
+  document.getElementById('btnNavManage').classList.remove('active');
+
+  if (tab === 'home') {
+    document.getElementById('viewHome').classList.remove('hidden');
+    document.getElementById('btnNavHome').classList.add('active');
+  } else if (tab === 'features') {
+    document.getElementById('viewFeatures').classList.remove('hidden');
+    document.getElementById('btnNavFeatures').classList.add('active');
+  } else {
+    document.getElementById('viewManage').classList.remove('hidden');
+    document.getElementById('btnNavManage').classList.add('active');
+  }
+}
+
+// ==================== 6. ระบบเวลาและคัดลอกคีย์ ====================
+function copyUserKey() {
+  const key = document.getElementById('displayKeyText').innerText || '';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(key);
+    alert((currentLang === 'TH' ? 'คัดลอกคีย์แล้ว ' : 'Copied ') + key);
+  } else {
+    prompt(currentLang === 'TH' ? 'คัดลอกรหัสคีย์' : 'Copy your key', key);
+  }
+}
+
+function startCountdownTimer() {
+  function update() {
+    let expiryStr = localStorage.getItem('sunny_key_expiry');
+    if (!expiryStr) {
+      expiryStr = (Date.now() + 24 * 3600 * 1000).toString();
+      localStorage.setItem('sunny_key_expiry', expiryStr);
+    }
+
+    const diff = parseInt(expiryStr, 10) - Date.now();
+
+    if (diff <= 0) {
+      document.getElementById('keyTimerDisplay').innerText = 'หมดอายุแล้ว';
+      localStorage.removeItem('sd_saved_user_key');
+      localStorage.removeItem('sunny_key_expiry');
+      alert('คีย์ของคุณหมดอายุการใช้งานแล้ว');
+      window.location.replace('index.html');
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+
+    let t = '';
+    if (d > 0) t = `${d}วัน ${h}ชม. ${m}น.`;
+    else t = `${h}ชม. ${m}น.`;
+
+    document.getElementById('keyTimerDisplay').innerText = t;
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+function logout() {
+  if (confirm(currentLang === 'TH' ? 'ต้องการออกจากระบบหรือไม่' : 'Logout?')) {
+    localStorage.removeItem('sd_saved_user_key');
+    localStorage.removeItem('sunny_vpn_connected');
+    localStorage.removeItem('sunny_key_expiry');
+    window.location.href = 'index.html';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const savedKey = localStorage.getItem('sd_saved_user_key') || 'Z4SINCE-VIP-MEMBER';
+  document.getElementById('displayKeyText').innerText = savedKey;
+
+  const isConn = (localStorage.getItem('sunny_vpn_connected') === 'true');
+  updateConnectionUI(isConn);
+
+  loadAllSavedFeatures();
+  startCountdownTimer();
+});
+</script>
+
+</body>
+</html>
